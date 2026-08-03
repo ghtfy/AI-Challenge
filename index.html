@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>풋볼스코프 - 축구 스코어 분석</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">⚽ 풋볼스코프</div>
+      <nav class="nav">
+        <button class="nav-btn active" data-section="live">라이브 스코어</button>
+        <button class="nav-btn" data-section="standings">리그 순위</button>
+        <button class="nav-btn" data-section="analysis">경기 분석</button>
+        <button class="nav-btn" data-section="scorers">득점 순위</button>
+      </nav>
+      <div class="live-indicator"><span class="pulse"></span>LIVE</div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- 라이브 스코어 -->
+    <section id="section-live" class="section active">
+      <div class="section-header">
+        <h2>오늘의 경기</h2>
+        <div class="league-filter">
+          <button class="filter-btn active" data-league="all">전체</button>
+          <button class="filter-btn" data-league="epl">프리미어리그</button>
+          <button class="filter-btn" data-league="laliga">라리가</button>
+          <button class="filter-btn" data-league="bundesliga">분데스리가</button>
+          <button class="filter-btn" data-league="seriea">세리에 A</button>
+          <button class="filter-btn" data-league="kleague">K리그</button>
+        </div>
+      </div>
+      <div id="matches-container" class="matches-grid"></div>
+    </section>
+
+    <!-- 리그 순위 -->
+    <section id="section-standings" class="section">
+      <div class="section-header">
+        <h2>리그 순위표</h2>
+        <select id="standings-league-select" class="select">
+          <option value="epl">프리미어리그</option>
+          <option value="laliga">라리가</option>
+          <option value="bundesliga">분데스리가</option>
+          <option value="seriea">세리에 A</option>
+          <option value="kleague">K리그 1</option>
+        </select>
+      </div>
+      <div class="table-wrapper">
+        <table class="standings-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>팀</th>
+              <th>경기</th>
+              <th>승</th>
+              <th>무</th>
+              <th>패</th>
+              <th>득</th>
+              <th>실</th>
+              <th>득실</th>
+              <th>승점</th>
+              <th>최근 5경기</th>
+            </tr>
+          </thead>
+          <tbody id="standings-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 경기 분석 -->
+    <section id="section-analysis" class="section">
+      <div class="section-header">
+        <h2>경기 분석</h2>
+        <select id="match-select" class="select"></select>
+      </div>
+      <div class="analysis-grid">
+        <div class="card match-header-card">
+          <div id="analysis-teams" class="analysis-teams"></div>
+        </div>
+        <div class="card chart-card">
+          <h3 class="card-title">점유율</h3>
+          <canvas id="possessionChart"></canvas>
+        </div>
+        <div class="card chart-card">
+          <h3 class="card-title">슈팅 분석</h3>
+          <canvas id="shotsChart"></canvas>
+        </div>
+        <div class="card stat-bars-card">
+          <h3 class="card-title">세부 통계</h3>
+          <div id="stat-bars"></div>
+        </div>
+        <div class="card timeline-card">
+          <h3 class="card-title">경기 타임라인</h3>
+          <div id="timeline"></div>
+        </div>
+        <div class="card form-card">
+          <h3 class="card-title">최근 맞대결 (H2H)</h3>
+          <div id="h2h-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 득점 순위 -->
+    <section id="section-scorers" class="section">
+      <div class="section-header">
+        <h2>득점 순위</h2>
+        <select id="scorers-league-select" class="select">
+          <option value="epl">프리미어리그</option>
+          <option value="laliga">라리가</option>
+          <option value="bundesliga">분데스리가</option>
+          <option value="seriea">세리에 A</option>
+          <option value="kleague">K리그 1</option>
+        </select>
+      </div>
+      <div class="scorers-grid">
+        <div class="card scorers-table-card">
+          <table class="scorers-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>선수</th>
+                <th>팀</th>
+                <th>득점</th>
+                <th>도움</th>
+                <th>경기</th>
+                <th>경기당 득점</th>
+              </tr>
+            </thead>
+            <tbody id="scorers-body"></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Top 5 득점자</h3>
+          <canvas id="scorersChart"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
